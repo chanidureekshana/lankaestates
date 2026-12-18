@@ -19,7 +19,9 @@ RUN apt-get update \
 WORKDIR /srv
 COPY pyproject.toml ./
 COPY app ./app
+COPY migrations ./migrations
 RUN pip install -e ".[dev]"
+COPY alembic.ini ./alembic.ini
 COPY tests ./tests
 
 EXPOSE 8000

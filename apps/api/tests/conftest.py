@@ -7,14 +7,42 @@ os.environ.setdefault("DB_PASSWORD", "LankaLocal_Pass123")
 os.environ.setdefault("JWT_SECRET", "test-secret-not-for-production")
 
 from collections.abc import Iterator  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 import pytest  # noqa: E402
+from alembic import command  # noqa: E402
+from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import Engine  # noqa: E402
 
+from app.core.config import get_settings  # noqa: E402
+from app.db.engine import get_engine  # noqa: E402
 from app.main import create_app  # noqa: E402
+
+API_ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
     with TestClient(create_app()) as test_client:
         yield test_client
+
+
+@pytest.fixture(scope="session")
+def alembic_config() -> Config:
+    config = Config(str(API_ROOT / "alembic.ini"))
+    config.set_main_option("script_location", str(API_ROOT / "migrations"))
+    return config
+
+
+@pytest.fixture(scope="session")
+def db_engine(alembic_config: Config) -> Engine:
+    """Engine for the test database, migrated to the latest revision.
+
+    Refuses to run against anything that is not a *_test database, because the migration
+    tests downgrade the schema.
+    """
+    db_name = get_settings().db_name
+    assert db_name.endswith("_test"), f"Refusing to run DB tests against '{db_name}'"
+    command.upgrade(alembic_config, "head")
+    return get_engine()

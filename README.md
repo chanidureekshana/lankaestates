@@ -25,9 +25,14 @@ cp .env.example .env            # local values only; never commit .env
 pip install pre-commit
 pre-commit install              # hooks now run on every commit
 pre-commit run --all-files      # sanity check
+docker compose up -d            # start SQL Server, Redis, and S3-compatible storage
+docker compose ps               # check service status
 ```
 
-The local stack (`docker compose up`) arrives in M0 Task 2.
+The Compose stack starts local infrastructure dependencies only. SQL Server,
+Redis, and S3-compatible storage data are kept in named Docker volumes. The
+storage API is available at `http://localhost:9000` and its console at
+`http://localhost:9001`.
 
 ## Working rules
 

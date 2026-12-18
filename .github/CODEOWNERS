@@ -1,0 +1,7 @@
+# Replace the placeholders with real GitHub usernames or teams.
+*                @OWNER-PRODUCT
+/apps/api/       @OWNER-BE
+/apps/web/       @OWNER-FE
+/infra/          @OWNER-OPS
+/.github/        @OWNER-OPS
+/docs/           @OWNER-PRODUCT

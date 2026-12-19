@@ -1,11 +1,4 @@
 import os
-
-# Set before the app is imported. Tests always use the separate *_test database.
-os.environ["APP_ENV"] = "test"
-os.environ["DB_NAME"] = "lankaestates_test"
-os.environ.setdefault("DB_PASSWORD", "LankaLocal_Pass123")
-os.environ.setdefault("JWT_SECRET", "test-secret-not-for-production")
-
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -14,6 +7,13 @@ from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import Engine  # noqa: E402
+from sqlalchemy.orm import Session
+
+# Set before the app is imported. Tests always use the separate *_test database.
+os.environ["APP_ENV"] = "test"
+os.environ["DB_NAME"] = "lankaestates_test"
+os.environ.setdefault("DB_PASSWORD", "LankaLocal_Pass123")
+os.environ.setdefault("JWT_SECRET", "test-secret-not-for-production")
 
 from app.core.config import get_settings  # noqa: E402
 from app.db.engine import get_engine  # noqa: E402
@@ -46,3 +46,11 @@ def db_engine(alembic_config: Config) -> Engine:
     assert db_name.endswith("_test"), f"Refusing to run DB tests against '{db_name}'"
     command.upgrade(alembic_config, "head")
     return get_engine()
+
+
+@pytest.fixture
+def db_session(db_engine: Engine) -> Iterator[Session]:
+    """A session whose work is always rolled back, so tests leave no data behind."""
+    with Session(db_engine) as session:
+        yield session
+        session.rollback()

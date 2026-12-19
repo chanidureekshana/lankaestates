@@ -1,4 +1,34 @@
-"""Import every model module here so Alembic's autogenerate can see it.
+"""Import every model here so Alembic and the tests can see all tables on Base.metadata."""
 
-Task 5 adds the models (users, locations, properties, ...) and imports them below.
-"""
+from app.db.models.location import Location, LocationLevel
+from app.db.models.media import Media, MediaStatus
+from app.db.models.price_history import PriceChangeSource, PriceHistory
+from app.db.models.property import (
+    CoordinatePrecision,
+    LandType,
+    Property,
+    PropertySource,
+    PropertyStatus,
+    RoadAccess,
+)
+from app.db.models.user import Language, SellerProfile, SellerType, User, UserRole
+
+__all__ = [
+    "CoordinatePrecision",
+    "Language",
+    "LandType",
+    "Location",
+    "LocationLevel",
+    "Media",
+    "MediaStatus",
+    "PriceChangeSource",
+    "PriceHistory",
+    "Property",
+    "PropertySource",
+    "PropertyStatus",
+    "RoadAccess",
+    "SellerProfile",
+    "SellerType",
+    "User",
+    "UserRole",
+]

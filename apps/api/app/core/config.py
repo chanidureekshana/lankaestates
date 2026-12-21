@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # Database
-    db_host: str = "localhost"
+    db_host: str = "127.0.0.1"
     db_port: int = 1433
     db_name: str = "lankaestates"
     db_user: str = "sa"
@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     db_trust_server_certificate: bool = True
 
     # Redis
-    redis_url: str = "redis://localhost:6379/0"
+    redis_url: str = "redis://127.0.0.1:6379/0"
 
     # Object storage
     s3_endpoint_url: str = "http://localhost:9000"
@@ -47,13 +47,17 @@ class Settings(BaseSettings):
     s3_secret_key: SecretStr = SecretStr("")
     s3_bucket_media: str = "lankaestates-media"
 
-    # Auth (used from Task 7)
+    # Auth
     jwt_secret: SecretStr = SecretStr("")
+    jwt_issuer: str = "lankaestates"
     access_token_minutes: int = 15
     refresh_token_days: int = 30
 
+    # Abuse protection
+    rate_limit_enabled: bool = True
+
     @model_validator(mode="after")
-    def _require_secrets(self) -> Self:
+    def _validate_secrets(self) -> Self:
         missing = [
             name
             for name in ("db_password", "jwt_secret")
@@ -61,7 +65,18 @@ class Settings(BaseSettings):
         ]
         if missing:
             raise ValueError(f"Missing required settings: {', '.join(missing)}")
+
+        jwt_secret = self.jwt_secret.get_secret_value()
+        if len(jwt_secret) < 32:
+            raise ValueError("jwt_secret must be at least 32 characters long")
+        if self.app_env in ("staging", "production") and jwt_secret.startswith("replace-with"):
+            raise ValueError("jwt_secret is still the placeholder value")
         return self
+
+    @property
+    def cookie_secure(self) -> bool:
+        """Cookies are marked Secure everywhere except local development and tests."""
+        return self.app_env not in ("local", "test")
 
     @property
     def database_url(self) -> URL:

@@ -43,13 +43,14 @@ class AppError(Exception):
         message: str,
         status_code: int = 400,
         details: list[ErrorDetail] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.code = code
         self.message = message
         self.status_code = status_code
         self.details = details or []
-
+        self.headers = headers
 
 _CODES_BY_STATUS = {
     400: "bad_request",
@@ -90,8 +91,8 @@ def error_response(
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def handle_app_error(request: Request, exc: AppError) -> JSONResponse:
-        return error_response(exc.status_code, exc.code, exc.message, exc.details)
-
+        return error_response(exc.status_code, exc.code, exc.message, exc.details, exc.headers)
+    
     @app.exception_handler(StarletteHTTPException)
     async def handle_http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code = _CODES_BY_STATUS.get(exc.status_code, "http_error")

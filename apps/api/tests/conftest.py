@@ -1,4 +1,11 @@
 import os
+
+# Set before the app is imported. Tests always use the separate *_test database.
+os.environ["APP_ENV"] = "test"
+os.environ["DB_NAME"] = "lankaestates_test"
+os.environ["RATE_LIMIT_ENABLED"] = "false"  # the rate-limit tests switch it on themselves
+os.environ["JWT_SECRET"] = "test-secret-not-for-production-use-0123456789"
+
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -7,17 +14,12 @@ from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import Engine  # noqa: E402
-from sqlalchemy.orm import Session
-
-# Set before the app is imported. Tests always use the separate *_test database.
-os.environ["APP_ENV"] = "test"
-os.environ["DB_NAME"] = "lankaestates_test"
-os.environ.setdefault("DB_PASSWORD", "LankaLocal_Pass123")
-os.environ.setdefault("JWT_SECRET", "test-secret-not-for-production")
+from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
 from app.db.engine import get_engine  # noqa: E402
 from app.main import create_app  # noqa: E402
+from tests.auth_helpers import purge_test_users  # noqa: E402
 
 API_ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,3 +56,11 @@ def db_session(db_engine: Engine) -> Iterator[Session]:
     with Session(db_engine) as session:
         yield session
         session.rollback()
+
+
+@pytest.fixture
+def api(client: TestClient, db_engine: Engine) -> Iterator[TestClient]:
+    """API client for tests that really commit (registration, login). Cleans up its users."""
+    purge_test_users(db_engine)
+    yield client
+    purge_test_users(db_engine)

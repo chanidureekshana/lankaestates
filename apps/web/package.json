@@ -1,0 +1,44 @@
+{
+  "name": "lankaestates-web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "api:generate": "openapi-typescript ../../contracts/openapi.json -o src/api/schema.d.ts",
+    "api:check": "openapi-typescript ../../contracts/openapi.json -o src/api/schema.d.ts --check",
+    "dev:mock": "cross-env API_INTERNAL_URL=http://localhost:4010 NEXT_PUBLIC_API_MOCK=true next dev"
+
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "next-intl": "^4.17.5",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^29.1.1",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

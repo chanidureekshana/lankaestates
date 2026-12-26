@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "title": "lankaestates: land for sale in Sri Lanka",
+    "titleTemplate": "%s | lankaestates",
+    "description": "Search land in Sri Lanka, compare the asking price per perch, see plots on a map and contact sellers."
+  },
+  "common": {
+    "siteName": "lankaestates",
+    "skipToContent": "Skip to main content",
+    "optional": "(optional)",
+    "loading": "Loading"
+  },
+  "badges": {
+    "verified": "Verified",
+    "unverified": "Not verified"
+  },
+  "property": {
+    "money": "LKR {amount}",
+    "pricePerPerch": "<amount>{price}</amount> per perch",
+    "askingPrice": "Asking price",
+    "size": "Size",
+    "perches": "{count, plural, one {# perch} other {# perches}}",
+    "source": "Source: {source}",
+    "sources": {
+      "seller_submitted": "Seller",
+      "agent_import": "Agent",
+      "field_collection": "Field visit"
+    },
+    "lastConfirmed": "Last confirmed {date}",
+    "noPhoto": "No photo yet"
+  },
+  "nav": {
+    "primaryLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
+    "home": "Home",
+    "search": "Search land",
+    "saved": "Saved",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "disclaimer": "All prices are asking prices in LKR, set by sellers. Land sizes are in perches.",
+    "copyright": "© {year} lankaestates.com"
+  },
+  "home": {
+    "title": "Find land in Sri Lanka",
+    "intro": "Compare the asking price per perch, see each plot on a map, and contact sellers directly.",
+    "pilot": "Now covering Badulla, Bandarawela, Ella and Haputale.",
+    "searchCta": "Search land"
+  },
+  "pages": {
+    "placeholderBody": "This page is being built and will be available soon.",
+    "search": { "title": "Search land" },
+    "saved": { "title": "Saved properties" },
+    "signin": { "title": "Sign in" },
+    "signup": { "title": "Create an account" }
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to the home page",
+    "genericTitle": "Something went wrong",
+    "genericBody": "We could not load this page. Please try again.",
+    "tryAgain": "Try again",
+    "api": {
+      "network_error": "We could not reach the server. Check your connection and try again.",
+      "unknown_error": "Something went wrong. Please try again.",
+      "internal_error": "Something went wrong on our side. Please try again.",
+      "validation_error": "Some fields are invalid. Please check them and try again.",
+      "bad_request": "That request could not be processed.",
+      "unauthorized": "Please sign in to continue.",
+      "not_authenticated": "Please sign in to continue.",
+      "token_expired": "Your session has expired. Please sign in again.",
+      "token_invalid": "Your sign-in is not valid. Please sign in again.",
+      "refresh_token_invalid": "Your session has ended. Please sign in again.",
+      "refresh_token_missing": "Your session has ended. Please sign in again.",
+      "invalid_credentials": "Incorrect email or password.",
+      "account_disabled": "This account has been disabled.",
+      "email_taken": "An account with this email already exists.",
+      "forbidden": "You do not have access to this page.",
+      "seller_profile_missing": "Your seller profile is not set up. Please contact support.",
+      "not_found": "We could not find what you were looking for.",
+      "method_not_allowed": "That action is not allowed.",
+      "conflict": "This conflicts with the current state of the page. Please refresh and try again.",
+      "rate_limited": "Too many attempts. Please wait a little and try again.",
+      "http_error": "Something went wrong. Please try again."
+    }
+  }
+}

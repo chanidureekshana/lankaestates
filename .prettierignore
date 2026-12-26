@@ -5,3 +5,4 @@ coverage
 package-lock.json
 .data
 infra/.terraform
+apps/web/src/api/schema.d.ts

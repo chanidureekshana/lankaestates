@@ -3,6 +3,14 @@ from typing import Annotated
 from fastapi import APIRouter, Cookie, Depends, Request, Response
 
 from app.api.deps import CurrentUser, SessionDep
+from app.api.openapi_docs import (
+    AUTH_EXAMPLE,
+    SET_COOKIE,
+    USER_EXAMPLE,
+    error,
+    rate_limited,
+    success,
+)
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.rate_limit import hit, key_fingerprint, limit_by_ip
@@ -44,11 +52,24 @@ def _auth_response(user: User, response: Response, raw_refresh: str) -> AuthResp
     "/register",
     response_model=AuthResponse,
     status_code=201,
+    summary="Create a buyer or seller account",
     dependencies=[Depends(limit_by_ip("register", 10, 3600))],
+    responses={
+        201: success(AUTH_EXAMPLE, "Account created and signed in", SET_COOKIE),
+        409: error(
+            "This email is already registered",
+            "email_taken",
+            "An account with this email already exists.",
+            [{"field": "email", "message": "This email is already registered."}],
+        ),
+        429: rate_limited(),
+    },
 )
 def register(
     body: RegisterRequest, request: Request, response: Response, session: SessionDep
 ) -> AuthResponse:
+    """Only the roles `buyer` and `seller` can be requested. A seller must give a phone
+    number, which creates the seller profile. Admins are never created through the API."""
     user, raw = auth_service.register_user(session, body, request.headers.get("user-agent"))
     return _auth_response(user, response, raw)
 
@@ -56,7 +77,22 @@ def register(
 @router.post(
     "/login",
     response_model=AuthResponse,
+    summary="Sign in",
     dependencies=[Depends(limit_by_ip("login", 30, 300))],
+    responses={
+        200: success(AUTH_EXAMPLE, "Signed in", SET_COOKIE),
+        401: error(
+            "Wrong email or password (the two cases are deliberately identical)",
+            "invalid_credentials",
+            "Incorrect email or password.",
+        ),
+        403: error(
+            "The account has been disabled",
+            "account_disabled",
+            "This account has been disabled.",
+        ),
+        429: rate_limited(),
+    },
 )
 def login(
     body: LoginRequest, request: Request, response: Response, session: SessionDep
@@ -71,7 +107,18 @@ def login(
 @router.post(
     "/refresh",
     response_model=AuthResponse,
+    summary="Get a new access token using the refresh cookie",
     dependencies=[Depends(limit_by_ip("refresh", 60, 60))],
+    responses={
+        200: success(AUTH_EXAMPLE, "New access token; the refresh cookie is rotated", SET_COOKIE),
+        401: error(
+            "No cookie (`refresh_token_missing`), or an expired, revoked or replayed one "
+            "(`refresh_token_invalid`). Send the person to the sign-in page.",
+            "refresh_token_invalid",
+            "Your session has ended. Please sign in again.",
+        ),
+        429: rate_limited(),
+    },
 )
 def refresh(
     request: Request,
@@ -87,7 +134,12 @@ def refresh(
     return _auth_response(user, response, raw)
 
 
-@router.post("/logout", status_code=204)
+@router.post(
+    "/logout",
+    status_code=204,
+    summary="Sign out",
+    responses={204: {"description": "Signed out. The refresh cookie is cleared."}},
+)
 def logout(
     session: SessionDep,
     refresh_token: Annotated[str | None, Cookie()] = None,
@@ -106,6 +158,20 @@ def logout(
     return response
 
 
-@me_router.get("/me", response_model=UserOut)
+@me_router.get(
+    "/me",
+    response_model=UserOut,
+    summary="The signed-in user",
+    responses={
+        200: success(USER_EXAMPLE),
+        401: error(
+            "Not signed in (`not_authenticated`), or the access token is invalid "
+            "(`token_invalid`) or expired (`token_expired`). On `token_expired`, call "
+            "`/auth/refresh` and retry once.",
+            "token_expired",
+            "Your session has expired.",
+        ),
+    },
+)
 def me(user: CurrentUser) -> UserOut:
     return UserOut.model_validate(user)

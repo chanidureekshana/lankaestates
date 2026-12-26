@@ -1,0 +1,106 @@
+/* DESIGN TOKENS: the single source of truth for colour, type, space and shape.
+   Derived from the logo: navy #101c2c, cream #f5f2ea, gold #c6a56b. UX refines the values;
+   the names stay stable. Nothing else in the codebase may contain a raw colour: a test
+   enforces this, and also checks the contrast of the pairings below.
+
+   Gold on a light background is only about 2:1, so it is decoration there.
+   For gold-toned text use accent-text; on navy, gold is fine.
+
+   Breakpoints (media queries cannot use variables): sm 36rem, md 48rem, lg 64rem. */
+:root {
+  /* ---- surfaces and text ---- */
+  --color-bg: #f5f2ea;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ede8db;
+  --color-text: #101c2c;
+  --color-text-muted: #4a5565;
+  --color-text-on-brand: #f5f2ea;
+
+  /* ---- brand and accent ---- */
+  --color-brand: #101c2c;
+  --color-brand-hover: #1b2d45;
+  --color-brand-active: #0a1220;
+  --color-accent: #c6a56b;
+  --color-accent-text: #7a5a1e;
+  --color-accent-surface: #f3e9d2;
+  --color-link: #1e3a8a;
+
+  /* ---- lines and focus ---- */
+  --color-border: #d9d3c3; /* dividers and card edges only, not for controls */
+  --color-border-strong: #79818d; /* inputs and other controls (3:1 or better) */
+  --color-focus: #1d4ed8;
+  --color-focus-on-dark: #c6a56b;
+
+  /* ---- status ---- */
+  --color-success: #1e7a45;
+  --color-success-text: #14532d;
+  --color-success-surface: #dcefe2;
+  --color-warning-text: #7a4b00;
+  --color-warning-surface: #fbebc8;
+  --color-danger: #b42318;
+  --color-danger-text: #8f1d1d;
+  --color-danger-surface: #fbe0de;
+  --color-info-text: #1e3a8a;
+  --color-info-surface: #dee8fb;
+  --color-neutral-text: #3f4856;
+  --color-neutral-surface: #e6e3da;
+  --color-disabled-bg: #e6e3da;
+  --color-disabled-text: #6b7380;
+
+  /* ---- map markers (used from M2) ---- */
+  --color-marker: #101c2c;
+  --color-marker-text: #f5f2ea;
+  --color-marker-selected: #c6a56b;
+  --color-marker-selected-text: #101c2c;
+
+  /* ---- type ---- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Sinhala',
+    'Noto Sans Tamil', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif Sinhala',
+    'Noto Serif Tamil', serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-body: 1.6;
+
+  /* ---- space, shape, elevation ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(16 28 44 / 0.08);
+  --shadow-md: 0 4px 12px rgb(16 28 44 / 0.12);
+
+  /* ---- sizing, motion, layers ---- */
+  --tap-min: 2.75rem; /* 44px minimum touch target */
+  --content-max: 72rem;
+  --focus-ring-width: 3px;
+  --duration-fast: 120ms;
+  --z-header: 50;
+  --z-overlay: 100;
+}

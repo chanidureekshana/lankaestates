@@ -1,0 +1,1315 @@
+{
+  "components": {
+    "schemas": {
+      "AuthResponse": {
+        "properties": {
+          "access_token": {
+            "title": "Access Token",
+            "type": "string"
+          },
+          "expires_in": {
+            "title": "Expires In",
+            "type": "integer"
+          },
+          "token_type": {
+            "const": "bearer",
+            "default": "bearer",
+            "title": "Token Type",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "AuthResponse",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "LocationLevel": {
+        "enum": [
+          "province",
+          "district",
+          "town",
+          "area"
+        ],
+        "title": "LocationLevel",
+        "type": "string"
+      },
+      "LocationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LocationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "truncated"
+        ],
+        "title": "LocationListResponse",
+        "type": "object"
+      },
+      "LocationOut": {
+        "properties": {
+          "ancestors": {
+            "items": {
+              "$ref": "#/components/schemas/LocationRef"
+            },
+            "title": "Ancestors",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_pilot": {
+            "title": "Is Pilot",
+            "type": "boolean"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LocationLevel"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_si": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Si"
+          },
+          "name_ta": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ta"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "name_en",
+          "name_si",
+          "name_ta",
+          "slug",
+          "parent_id",
+          "latitude",
+          "longitude",
+          "is_pilot",
+          "ancestors"
+        ],
+        "title": "LocationOut",
+        "type": "object"
+      },
+      "LocationRef": {
+        "description": "A location as it appears in a breadcrumb.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LocationLevel"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_si": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Si"
+          },
+          "name_ta": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ta"
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "name_en",
+          "name_si",
+          "name_ta"
+        ],
+        "title": "LocationRef",
+        "type": "object"
+      },
+      "LoginRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "type": "object"
+      },
+      "ReadyResponse": {
+        "properties": {
+          "checks": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "ReadyResponse",
+        "type": "object"
+      },
+      "RegisterRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "email": {
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Full Name",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 10,
+            "title": "Password",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "role": {
+            "default": "buyer",
+            "enum": [
+              "buyer",
+              "seller"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "full_name"
+        ],
+        "title": "RegisterRequest",
+        "type": "object"
+      },
+      "SellerProfileOut": {
+        "description": "Only ever returned to the seller themselves (in /me and auth responses).",
+        "properties": {
+          "contact_phone": {
+            "title": "Contact Phone",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "seller_type": {
+            "title": "Seller Type",
+            "type": "string"
+          },
+          "whatsapp_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Number"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "seller_type",
+          "contact_phone",
+          "whatsapp_number"
+        ],
+        "title": "SellerProfileOut",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "title": "Preferred Language",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "seller_profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SellerProfileOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "role",
+          "preferred_language",
+          "phone",
+          "seller_profile"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Backend API for lankaestates.com.\n\n* Base path `/api/v1`. JSON. Ids are UUIDs.\n* Sizes are in perches. Prices are asking prices in LKR.\n* Errors always look like `{\"error\": {\"code\", \"message\", \"details\", \"request_id\"}}`.\n  Show `details` next to the matching form field. Translate by `code`, not by `message`.\n* Signing in returns a short-lived access token (send `Authorization: Bearer ...`) and sets\n  an httpOnly refresh cookie. Call `/auth/refresh` when an error has the code `token_expired`.\n* Rate-limited endpoints answer 429 with a `Retry-After` header (in seconds).\n",
+    "title": "lankaestates API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "access_token": "eyJhbGciOiJIUzI1NiJ9.mock-payload.mock-signature",
+                  "expires_in": 900,
+                  "token_type": "bearer",
+                  "user": {
+                    "email": "nimal@example.com",
+                    "full_name": "Nimal Perera",
+                    "id": "3f2b8f0e-6a52-4d3b-9d51-0c1f6f5a7a10",
+                    "phone": "0771234567",
+                    "preferred_language": "en",
+                    "role": "seller",
+                    "seller_profile": {
+                      "contact_phone": "0771234567",
+                      "display_name": "Hill Lands",
+                      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                      "seller_type": "owner"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            },
+            "description": "Signed in",
+            "headers": {
+              "Set-Cookie": {
+                "description": "`refresh_token`: httpOnly, SameSite=Strict, Path=/api/v1/auth. Not readable by JavaScript. Send requests with credentials included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "invalid_credentials",
+                    "details": [],
+                    "message": "Incorrect email or password.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Wrong email or password (the two cases are deliberately identical)"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "account_disabled",
+                    "details": [],
+                    "message": "This account has been disabled.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The account has been disabled"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "value is not a valid email address"
+                      }
+                    ],
+                    "message": "Some fields are invalid. Please check them and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error: see `details` for each field"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "rate_limited",
+                    "details": [],
+                    "message": "Too many attempts. Please wait a little and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Sign in",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "description": "Works even if the access token has expired: only the refresh cookie matters.",
+        "operationId": "logout",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "refresh_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Refresh Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Signed out. The refresh cookie is cleared."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "value is not a valid email address"
+                      }
+                    ],
+                    "message": "Some fields are invalid. Please check them and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error: see `details` for each field"
+          }
+        },
+        "summary": "Sign out",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "refresh",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "refresh_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Refresh Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "access_token": "eyJhbGciOiJIUzI1NiJ9.mock-payload.mock-signature",
+                  "expires_in": 900,
+                  "token_type": "bearer",
+                  "user": {
+                    "email": "nimal@example.com",
+                    "full_name": "Nimal Perera",
+                    "id": "3f2b8f0e-6a52-4d3b-9d51-0c1f6f5a7a10",
+                    "phone": "0771234567",
+                    "preferred_language": "en",
+                    "role": "seller",
+                    "seller_profile": {
+                      "contact_phone": "0771234567",
+                      "display_name": "Hill Lands",
+                      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                      "seller_type": "owner"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            },
+            "description": "New access token; the refresh cookie is rotated",
+            "headers": {
+              "Set-Cookie": {
+                "description": "`refresh_token`: httpOnly, SameSite=Strict, Path=/api/v1/auth. Not readable by JavaScript. Send requests with credentials included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "refresh_token_invalid",
+                    "details": [],
+                    "message": "Your session has ended. Please sign in again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "No cookie (`refresh_token_missing`), or an expired, revoked or replayed one (`refresh_token_invalid`). Send the person to the sign-in page."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "value is not a valid email address"
+                      }
+                    ],
+                    "message": "Some fields are invalid. Please check them and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error: see `details` for each field"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "rate_limited",
+                    "details": [],
+                    "message": "Too many attempts. Please wait a little and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a new access token using the refresh cookie",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "description": "Only the roles `buyer` and `seller` can be requested. A seller must give a phone\nnumber, which creates the seller profile. Admins are never created through the API.",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "access_token": "eyJhbGciOiJIUzI1NiJ9.mock-payload.mock-signature",
+                  "expires_in": 900,
+                  "token_type": "bearer",
+                  "user": {
+                    "email": "nimal@example.com",
+                    "full_name": "Nimal Perera",
+                    "id": "3f2b8f0e-6a52-4d3b-9d51-0c1f6f5a7a10",
+                    "phone": "0771234567",
+                    "preferred_language": "en",
+                    "role": "seller",
+                    "seller_profile": {
+                      "contact_phone": "0771234567",
+                      "display_name": "Hill Lands",
+                      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                      "seller_type": "owner"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            },
+            "description": "Account created and signed in",
+            "headers": {
+              "Set-Cookie": {
+                "description": "`refresh_token`: httpOnly, SameSite=Strict, Path=/api/v1/auth. Not readable by JavaScript. Send requests with credentials included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "email_taken",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "This email is already registered."
+                      }
+                    ],
+                    "message": "An account with this email already exists.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "This email is already registered"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "value is not a valid email address"
+                      }
+                    ],
+                    "message": "Some fields are invalid. Please check them and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error: see `details` for each field"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "rate_limited",
+                    "details": [],
+                    "message": "Too many attempts. Please wait a little and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a buyer or seller account",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/locations": {
+      "get": {
+        "description": "Public. Returns a flat list; each item carries `parent_id` and an `ancestors`\nbreadcrumb (root first), so the client can build a tree or show \"Ella, Badulla\".\n\nWithout `q`, items are ordered province, district, town, then by name. With `q`, names\nthat start with the text come first. For autocomplete, pass a small `limit` such as 8.",
+        "operationId": "list_locations",
+        "parameters": [
+          {
+            "description": "Autocomplete text. Matches English, Sinhala and Tamil names.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Autocomplete text. Matches English, Sinhala and Tamil names.",
+              "title": "Q"
+            }
+          },
+          {
+            "description": "Only this level",
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/LocationLevel"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this level",
+              "title": "Level"
+            }
+          },
+          {
+            "description": "Only direct children of this location",
+            "in": "query",
+            "name": "parent_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only direct children of this location",
+              "title": "Parent Id"
+            }
+          },
+          {
+            "description": "Only pilot-area locations",
+            "in": "query",
+            "name": "pilot_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only pilot-area locations",
+              "title": "Pilot Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Maximum items returned",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "description": "Maximum items returned",
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "items": [
+                    {
+                      "ancestors": [],
+                      "id": "0a1b2c3d-0000-4000-8000-000000000001",
+                      "is_pilot": false,
+                      "level": "province",
+                      "name_en": "Uva",
+                      "slug": "uva"
+                    },
+                    {
+                      "ancestors": [
+                        {
+                          "id": "0a1b2c3d-0000-4000-8000-000000000001",
+                          "level": "province",
+                          "name_en": "Uva"
+                        }
+                      ],
+                      "id": "0a1b2c3d-0000-4000-8000-000000000002",
+                      "is_pilot": false,
+                      "latitude": 6.9934,
+                      "level": "district",
+                      "longitude": 81.055,
+                      "name_en": "Badulla",
+                      "parent_id": "0a1b2c3d-0000-4000-8000-000000000001",
+                      "slug": "badulla"
+                    },
+                    {
+                      "ancestors": [
+                        {
+                          "id": "0a1b2c3d-0000-4000-8000-000000000001",
+                          "level": "province",
+                          "name_en": "Uva"
+                        },
+                        {
+                          "id": "0a1b2c3d-0000-4000-8000-000000000002",
+                          "level": "district",
+                          "name_en": "Badulla"
+                        }
+                      ],
+                      "id": "0a1b2c3d-0000-4000-8000-000000000003",
+                      "is_pilot": true,
+                      "latitude": 6.8667,
+                      "level": "town",
+                      "longitude": 81.0466,
+                      "name_en": "Ella",
+                      "parent_id": "0a1b2c3d-0000-4000-8000-000000000002",
+                      "slug": "ella"
+                    }
+                  ],
+                  "truncated": false
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/LocationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "details": [
+                      {
+                        "field": "email",
+                        "message": "value is not a valid email address"
+                      }
+                    ],
+                    "message": "Some fields are invalid. Please check them and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error: see `details` for each field"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "rate_limited",
+                    "details": [],
+                    "message": "Too many attempts. Please wait a little and try again.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List or search locations",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "email": "nimal@example.com",
+                  "full_name": "Nimal Perera",
+                  "id": "3f2b8f0e-6a52-4d3b-9d51-0c1f6f5a7a10",
+                  "phone": "0771234567",
+                  "preferred_language": "en",
+                  "role": "seller",
+                  "seller_profile": {
+                    "contact_phone": "0771234567",
+                    "display_name": "Hill Lands",
+                    "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                    "seller_type": "owner"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "token_expired",
+                    "details": [],
+                    "message": "Your session has expired.",
+                    "request_id": "9f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not signed in (`not_authenticated`), or the access token is invalid (`token_invalid`) or expired (`token_expired`). On `token_expired`, call `/auth/refresh` and retry once."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The signed-in user",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Liveness: the process is up. Touches no dependency.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/ready": {
+      "get": {
+        "description": "Readiness: the database and Redis answer. Failure details go to logs, not the response.",
+        "operationId": "ready",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Sign up, sign in, session refresh and the current user.",
+      "name": "auth"
+    },
+    {
+      "description": "The province, district, town and area hierarchy.",
+      "name": "locations"
+    },
+    {
+      "description": "Liveness and readiness probes (used by OPS, not by the web app).",
+      "name": "health"
+    }
+  ]
+}
